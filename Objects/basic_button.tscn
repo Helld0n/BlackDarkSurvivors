@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3 uid="uid://bpcq8j3cwf3fj"]
+
+[ext_resource type="FontFile" uid="uid://xorinxh7lr3c" path="res://Font/tenderness.otf" id="1_d6vfv"]
+[ext_resource type="AudioStream" uid="uid://3ykhmp4q5ma3" path="res://Audio/GUI/hover.wav" id="2_qkrmd"]
+[ext_resource type="AudioStream" uid="uid://k48j4g5yguyi" path="res://Audio/GUI/click.wav" id="3_akej6"]
+
+[sub_resource type="GDScript" id="GDScript_qq4ve"]
+script/source = "extends Button
+
+signal click_end
+
+func _on_mouse_entered() -> void:
+	$snd_hover.play()
+
+
+func _on_pressed() -> void:
+	$snd_click.play()
+
+
+func _on_snd_click_finished() -> void:
+	emit_signal(\"click_end\")
+"
+
+[node name="Button" type="Button"]
+custom_minimum_size = Vector2(80, 30)
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_fonts/font = ExtResource("1_d6vfv")
+theme_override_font_sizes/font_size = 20
+text = "Example"
+script = SubResource("GDScript_qq4ve")
+
+[node name="snd_hover" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_qkrmd")
+bus = &"SFX"
+
+[node name="snd_click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_akej6")
+bus = &"SFX"
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]
+[connection signal="finished" from="snd_click" to="." method="_on_snd_click_finished"]

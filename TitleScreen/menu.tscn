@@ -1,0 +1,1241 @@
+[gd_scene load_steps=40 format=3 uid="uid://c3esu54bnmy4t"]
+
+[ext_resource type="Script" uid="uid://b00vnxorp7q67" path="res://TitleScreen/menu.gd" id="1_cxswi"]
+[ext_resource type="Texture2D" uid="uid://dn6g6o6pshl0b" path="res://Textures/Items/Upgrades/menu_wallpaper.png" id="2_mqclt"]
+[ext_resource type="FontFile" uid="uid://xorinxh7lr3c" path="res://Font/tenderness.otf" id="2_t4alp"]
+[ext_resource type="PackedScene" uid="uid://cnvckaxf08d6r" path="res://TitleScreen/Options/Controls/cursor.tscn" id="3_4odsf"]
+[ext_resource type="PackedScene" uid="uid://bpcq8j3cwf3fj" path="res://Objects/basic_button.tscn" id="3_t4alp"]
+[ext_resource type="Script" uid="uid://csbwbkflvssnk" path="res://TitleScreen/Options/Sound/global_volume_slider.gd" id="5_yf0qj"]
+[ext_resource type="Script" uid="uid://bjb6213dxqaoy" path="res://TitleScreen/Options/Sound/input_device_combobox.gd" id="6_dsl36"]
+[ext_resource type="Script" uid="uid://dun8tfniqynwx" path="res://TitleScreen/Options/Display/screen_condition.gd" id="7_1gwhe"]
+[ext_resource type="Script" uid="uid://buyh0nos17b8u" path="res://TitleScreen/Options/Display/resolution.gd" id="7_6q26e"]
+[ext_resource type="Script" uid="uid://cwhyyqg6lxm7u" path="res://TitleScreen/Options/Display/screen_ratio.gd" id="9_47eyt"]
+[ext_resource type="Script" uid="uid://d2n8soihla8db" path="res://TitleScreen/Options/Display/check_vsync.gd" id="10_ujvb3"]
+[ext_resource type="Script" uid="uid://gmtrf288qk1e" path="res://TitleScreen/Options/Display/brightness.gd" id="11_mqclt"]
+[ext_resource type="AudioStream" uid="uid://7b684ddve8pp" path="res://Audio/Music/battleThemeA.mp3" id="12_3iml8"]
+[ext_resource type="PackedScene" uid="uid://2kyhptytnayf" path="res://TitleScreen/Options/Controls/hotkey_rеbind_button.tscn" id="12_fmhqy"]
+[ext_resource type="Script" uid="uid://dm1mclm2myxwy" path="res://TitleScreen/mouse_sensitivity.gd" id="12_vr0tc"]
+[ext_resource type="PackedScene" uid="uid://ca7xlre8lr1op" path="res://TitleScreen/Options/Display/brightness_control.tscn" id="13_3iml8"]
+[ext_resource type="Texture2D" uid="uid://biw201blyr6e" path="res://Textures/Player/PlayerStats/health.png" id="17_qm4rr"]
+[ext_resource type="Texture2D" uid="uid://bux70a8r5xu4f" path="res://Textures/Player/PlayerStats/armor.png" id="18_cwpm8"]
+[ext_resource type="PackedScene" uid="uid://ktr3lath2ty4" path="res://Player/GUI/item_container.tscn" id="18_j5xct"]
+[ext_resource type="Texture2D" uid="uid://b1iwjmrt86sru" path="res://Textures/Player/PlayerStats/movement_speed.png" id="19_7s6sq"]
+[ext_resource type="Texture2D" uid="uid://dmsul2e8mchcl" path="res://Textures/Items/Weapons/ice_spear.png" id="19_ncuid"]
+[ext_resource type="Texture2D" uid="uid://dkpu5gstd2m27" path="res://Textures/Player/tuti.png" id="20_qlg3k"]
+[ext_resource type="Texture2D" uid="uid://bhga2dxsao8x3" path="res://Textures/Player/PlayerStats/base_damage.png" id="20_uufdb"]
+[ext_resource type="Texture2D" uid="uid://c2pk2w12s7kab" path="res://Textures/Items/Weapons/stone.png" id="21_2yehl"]
+[ext_resource type="Texture2D" uid="uid://c2lngl6e1yxjv" path="res://Textures/Player/PlayerStats/fb671.png" id="21_yy00g"]
+[ext_resource type="Texture2D" uid="uid://bqwa3el8sykvw" path="res://Textures/Items/Weapons/pierce_multiplier.png" id="22_cwpm8"]
+[ext_resource type="Texture2D" uid="uid://dh15oc35yrgwa" path="res://Textures/Player/PlayerStats/damage_multiplier.png" id="22_vpkan"]
+[ext_resource type="Texture2D" uid="uid://bai3yxtgegf8k" path="res://Textures/Player/PlayerStats/cast_speed.png" id="23_ay6yg"]
+[ext_resource type="Texture2D" uid="uid://dlnkifu3sp5hi" path="res://Textures/Items/Weapons/fireball_1.png" id="23_v6a42"]
+[ext_resource type="Texture2D" uid="uid://i4am6k11a2tc" path="res://Textures/Player/PlayerStats/cast_size.png" id="24_r1gag"]
+[ext_resource type="Texture2D" uid="uid://dkdgf5tf7sjkb" path="res://Textures/Player/crow.png" id="24_snry8"]
+[ext_resource type="Texture2D" uid="uid://0k2mxyvr8nhu" path="res://Textures/Player/PlayerStats/luck.png" id="25_ayat7"]
+[ext_resource type="Texture2D" uid="uid://5wv2s2nrocmd" path="res://Textures/Player/swordsman_skin.png" id="26_7idqs"]
+[ext_resource type="Texture2D" uid="uid://cfumw88m4p8b1" path="res://Textures/Player/PlayerStats/vampirism.png" id="26_rkb6x"]
+[ext_resource type="StyleBox" uid="uid://cippdos5iejcu" path="res://Player/selected_character_style.tres" id="27_xa68a"]
+[ext_resource type="Texture2D" uid="uid://qrid11uohxfd" path="res://Textures/Player/blood_elf_skin.png" id="30_v4d7j"]
+[ext_resource type="Texture2D" uid="uid://d0h5cms7d2v43" path="res://Textures/Items/Weapons/sword.png" id="31_qm4rr"]
+[ext_resource type="Texture2D" uid="uid://h1ajj5442q71" path="res://Textures/Items/Weapons/shield_01.png" id="34_cwpm8"]
+[ext_resource type="Texture2D" uid="uid://c88eotwdaulab" path="res://Textures/Player/sorcerer1.png" id="36_cwpm8"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cxswi")
+
+[node name="Cursor" parent="." instance=ExtResource("3_4odsf")]
+top_level = true
+
+[node name="Wallpapers" type="Sprite2D" parent="."]
+position = Vector2(320.75, 179)
+scale = Vector2(0.51, 0.514)
+texture = ExtResource("2_mqclt")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 100.0
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 72
+text = "Black Dark Survivor"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButtonsContainer" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 280.0
+offset_top = 180.0
+offset_right = 360.0
+offset_bottom = 330.0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="btn_play" parent="MenuButtonsContainer" instance=ExtResource("3_t4alp")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Играть
+"
+
+[node name="btn_settings" parent="MenuButtonsContainer" instance=ExtResource("3_t4alp")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Настройки"
+
+[node name="btn_credits" parent="MenuButtonsContainer" instance=ExtResource("3_t4alp")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Титры"
+
+[node name="btn_quit" parent="MenuButtonsContainer" instance=ExtResource("3_t4alp")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Выход
+"
+
+[node name="OptionsContainer" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 800.0
+offset_top = 45.0
+offset_right = 565.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OptionsPanel" type="TabContainer" parent="OptionsContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_selected_color = Color(1, 0.780392, 0.176471, 1)
+theme_override_constants/side_margin = 0
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 18
+current_tab = 0
+
+[node name="Sound" type="TabBar" parent="OptionsContainer/OptionsPanel"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="OptionsContainer/OptionsPanel/Sound"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OptionsContainer/OptionsPanel/Sound/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="OptionsContainer/OptionsPanel/Sound/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "Общая громкость"
+
+[node name="master" type="HSlider" parent="OptionsContainer/OptionsPanel/Sound/MarginContainer/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+script = ExtResource("5_yf0qj")
+bus_name = "Master"
+
+[node name="Label2" type="Label" parent="OptionsContainer/OptionsPanel/Sound/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "Музыка"
+
+[node name="music" type="HSlider" parent="OptionsContainer/OptionsPanel/Sound/MarginContainer/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+script = ExtResource("5_yf0qj")
+bus_name = "Music"
+
+[node name="Label3" type="Label" parent="OptionsContainer/OptionsPanel/Sound/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "Эффекты"
+
+[node name="sfx" type="HSlider" parent="OptionsContainer/OptionsPanel/Sound/MarginContainer/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+script = ExtResource("5_yf0qj")
+bus_name = "SFX"
+
+[node name="Label4" type="Label" parent="OptionsContainer/OptionsPanel/Sound/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "Входное аудиоустройство"
+
+[node name="InputDevice" type="OptionButton" parent="OptionsContainer/OptionsPanel/Sound/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+script = ExtResource("6_dsl36")
+
+[node name="Display" type="TabBar" parent="OptionsContainer/OptionsPanel"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="OptionsContainer/OptionsPanel/Display"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OptionsContainer/OptionsPanel/Display/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="lbl_condition" type="Label" parent="OptionsContainer/OptionsPanel/Display/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "Оконный режим"
+
+[node name="ScreenCondition" type="OptionButton" parent="OptionsContainer/OptionsPanel/Display/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+script = ExtResource("7_1gwhe")
+
+[node name="lbl_resolution" type="Label" parent="OptionsContainer/OptionsPanel/Display/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "Разрешение экрана"
+
+[node name="Resolution" type="OptionButton" parent="OptionsContainer/OptionsPanel/Display/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+script = ExtResource("7_6q26e")
+
+[node name="lbl_ratio" type="Label" parent="OptionsContainer/OptionsPanel/Display/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "Соотношение сторон экрана"
+
+[node name="ScreenRatio" type="OptionButton" parent="OptionsContainer/OptionsPanel/Display/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+script = ExtResource("9_47eyt")
+
+[node name="CheckBoxContainer" type="HBoxContainer" parent="OptionsContainer/OptionsPanel/Display/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="lbl_vsync" type="Label" parent="OptionsContainer/OptionsPanel/Display/MarginContainer/VBoxContainer/CheckBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "V-Sync"
+
+[node name="check_vsync" type="CheckBox" parent="OptionsContainer/OptionsPanel/Display/MarginContainer/VBoxContainer/CheckBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("10_ujvb3")
+
+[node name="lbl_fps_show" type="Label" parent="OptionsContainer/OptionsPanel/Display/MarginContainer/VBoxContainer/CheckBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "Показывать fps"
+
+[node name="check_fps" type="CheckBox" parent="OptionsContainer/OptionsPanel/Display/MarginContainer/VBoxContainer/CheckBoxContainer"]
+layout_mode = 2
+
+[node name="Label4" type="Label" parent="OptionsContainer/OptionsPanel/Display/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "Яркость экрана"
+
+[node name="brightness" type="HSlider" parent="OptionsContainer/OptionsPanel/Display/MarginContainer/VBoxContainer" node_paths=PackedStringArray("target_color_rect")]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.3
+max_value = 1.5
+step = 0.01
+value = 1.0
+script = ExtResource("11_mqclt")
+target_color_rect = NodePath("../../../../../../BrightnessControl/BrightnessColor")
+
+[node name="Graphics" type="TabBar" parent="OptionsContainer/OptionsPanel"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="OptionsContainer/OptionsPanel/Graphics"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OptionsContainer/OptionsPanel/Graphics/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 70
+
+[node name="lbl_pass" type="Label" parent="OptionsContainer/OptionsPanel/Graphics/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "В разработке..."
+
+[node name="Controls" type="TabBar" parent="OptionsContainer/OptionsPanel"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="OptionsContainer/OptionsPanel/Controls"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="ScrollContainer" type="ScrollContainer" parent="OptionsContainer/OptionsPanel/Controls/MarginContainer"]
+layout_mode = 2
+
+[node name="ChildMarginContainer" type="MarginContainer" parent="OptionsContainer/OptionsPanel/Controls/MarginContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_right = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OptionsContainer/OptionsPanel/Controls/MarginContainer/ScrollContainer/ChildMarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 40
+
+[node name="TopHSeparator" type="HSeparator" parent="OptionsContainer/OptionsPanel/Controls/MarginContainer/ScrollContainer/ChildMarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="lbl_sensitivity" type="Label" parent="OptionsContainer/OptionsPanel/Controls/MarginContainer/ScrollContainer/ChildMarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "Чувствительность мыши"
+
+[node name="mouse_sensitivity" type="HSlider" parent="OptionsContainer/OptionsPanel/Controls/MarginContainer/ScrollContainer/ChildMarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.1
+max_value = 3.0
+step = 0.1
+value = 1.0
+script = ExtResource("12_vr0tc")
+mouse_speed_mode = NodePath(".")
+
+[node name="lbl_binds" type="Label" parent="OptionsContainer/OptionsPanel/Controls/MarginContainer/ScrollContainer/ChildMarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "Пользовательсткие клавиши"
+
+[node name="bind_left" parent="OptionsContainer/OptionsPanel/Controls/MarginContainer/ScrollContainer/ChildMarginContainer/VBoxContainer" instance=ExtResource("12_fmhqy")]
+layout_mode = 2
+
+[node name="bind_right" parent="OptionsContainer/OptionsPanel/Controls/MarginContainer/ScrollContainer/ChildMarginContainer/VBoxContainer" instance=ExtResource("12_fmhqy")]
+layout_mode = 2
+action_name = "right"
+
+[node name="bind_up" parent="OptionsContainer/OptionsPanel/Controls/MarginContainer/ScrollContainer/ChildMarginContainer/VBoxContainer" instance=ExtResource("12_fmhqy")]
+layout_mode = 2
+action_name = "up"
+
+[node name="bind_down" parent="OptionsContainer/OptionsPanel/Controls/MarginContainer/ScrollContainer/ChildMarginContainer/VBoxContainer" instance=ExtResource("12_fmhqy")]
+layout_mode = 2
+action_name = "down"
+
+[node name="BottomHSeparator" type="HSeparator" parent="OptionsContainer/OptionsPanel/Controls/MarginContainer/ScrollContainer/ChildMarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Accessibility" type="TabBar" parent="OptionsContainer/OptionsPanel"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="OptionsContainer/OptionsPanel/Accessibility"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OptionsContainer/OptionsPanel/Accessibility/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 70
+
+[node name="lbl_pass" type="Label" parent="OptionsContainer/OptionsPanel/Accessibility/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "В разработке..."
+
+[node name="OptionsBottomContainer" type="VBoxContainer" parent="OptionsContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="btn_back" parent="OptionsContainer/OptionsBottomContainer" instance=ExtResource("3_t4alp")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Назад
+"
+
+[node name="snd_main_menu_music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_3iml8")
+autoplay = true
+bus = &"Music"
+
+[node name="BrightnessControl" parent="." instance=ExtResource("13_3iml8")]
+
+[node name="BrightnessColor" parent="BrightnessControl" index="0"]
+offset_left = 28.0
+offset_top = 15.0
+offset_right = 28.0
+offset_bottom = 15.0
+
+[node name="CharacterSelectPanel" type="Panel" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 797.0
+offset_top = 498.0
+offset_right = 1389.0
+offset_bottom = 812.0
+
+[node name="ScrollContainerStats" type="ScrollContainer" parent="CharacterSelectPanel"]
+layout_mode = 2
+offset_left = 36.0
+offset_top = 52.0
+offset_right = 279.0
+offset_bottom = 223.0
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="CharacterSelectPanel/ScrollContainerStats"]
+custom_minimum_size = Vector2(220, 50)
+layout_mode = 2
+
+[node name="CharacterStatsContainer" type="VBoxContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+
+[node name="HSeparatorTop" type="HSeparator" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer"]
+layout_mode = 2
+
+[node name="PanelContainerDisplayname" type="PanelContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer"]
+layout_mode = 2
+
+[node name="lbl_displayname" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/PanelContainerDisplayname"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="lbl_character_description" type="RichTextLabel" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_t4alp")
+theme_override_font_sizes/normal_font_size = 13
+fit_content = true
+
+[node name="PanelContainerStats" type="PanelContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer"]
+layout_mode = 2
+
+[node name="lbl_displayname" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/PanelContainerStats"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 13
+text = "Статы"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MaximumHealthContainer" type="HBoxContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumHealthContainer"]
+layout_mode = 2
+
+[node name="stat_icon" type="TextureRect" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumHealthContainer/PanelContainer"]
+layout_mode = 2
+texture = ExtResource("17_qm4rr")
+
+[node name="lbl_stat_name" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumHealthContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 13
+text = "Здоровье:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="lbl_health" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumHealthContainer"]
+unique_name_in_owner = true
+layout_direction = 3
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 15
+text = "45"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MaximumArmor" type="HBoxContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumArmor"]
+layout_mode = 2
+
+[node name="stat_icon" type="TextureRect" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumArmor/PanelContainer"]
+layout_mode = 2
+texture = ExtResource("18_cwpm8")
+
+[node name="lbl_stat_name" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumArmor"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "Броня:"
+
+[node name="lbl_armor" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumArmor"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 15
+text = "45"
+
+[node name="MaximumSpeed" type="HBoxContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumSpeed"]
+layout_mode = 2
+
+[node name="stat_icon" type="TextureRect" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumSpeed/PanelContainer"]
+layout_mode = 2
+texture = ExtResource("19_7s6sq")
+
+[node name="lbl_stat_name" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumSpeed"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "Скорость:"
+
+[node name="lbl_speed" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumSpeed"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 15
+text = "45"
+
+[node name="MaximumBaseDamage" type="HBoxContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumBaseDamage"]
+layout_mode = 2
+
+[node name="stat_icon" type="TextureRect" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumBaseDamage/PanelContainer"]
+layout_mode = 2
+texture = ExtResource("20_uufdb")
+
+[node name="lbl_stat_name" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumBaseDamage"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "Базовый урон:"
+
+[node name="lbl_base_damage" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumBaseDamage"]
+unique_name_in_owner = true
+layout_direction = 3
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 15
+text = "45"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MaximumAdditionalAttack" type="HBoxContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumAdditionalAttack"]
+layout_mode = 2
+
+[node name="stat_icon" type="TextureRect" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumAdditionalAttack/PanelContainer"]
+layout_mode = 2
+texture = ExtResource("21_yy00g")
+
+[node name="lbl_stat_name" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumAdditionalAttack"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "Дополнительные атаки:"
+
+[node name="lbl_additional_attack" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumAdditionalAttack"]
+unique_name_in_owner = true
+layout_direction = 3
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 15
+text = "45"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MaximumPierceMultiplier" type="HBoxContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumPierceMultiplier"]
+layout_mode = 2
+
+[node name="stat_icon" type="TextureRect" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumPierceMultiplier/PanelContainer"]
+layout_mode = 2
+texture = ExtResource("22_cwpm8")
+
+[node name="lbl_stat_name" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumPierceMultiplier"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "Множитель прокалывания:"
+
+[node name="lbl_piercemultiplier" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumPierceMultiplier"]
+unique_name_in_owner = true
+layout_direction = 3
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 15
+text = "45"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MaximumDamageMultiplier" type="HBoxContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumDamageMultiplier"]
+layout_mode = 2
+
+[node name="stat_icon" type="TextureRect" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumDamageMultiplier/PanelContainer"]
+layout_mode = 2
+texture = ExtResource("22_vpkan")
+
+[node name="lbl_stat_name" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumDamageMultiplier"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "Множитель урона:"
+
+[node name="lbl_damage_multiplier" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumDamageMultiplier"]
+unique_name_in_owner = true
+layout_direction = 3
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 15
+text = "45"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MaximumCastSpeed" type="HBoxContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumCastSpeed"]
+layout_mode = 2
+
+[node name="stat_icon" type="TextureRect" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumCastSpeed/PanelContainer"]
+layout_mode = 2
+texture = ExtResource("23_ay6yg")
+
+[node name="lbl_stat_name" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumCastSpeed"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "Скорость заброса:"
+
+[node name="lbl_cast_speed" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumCastSpeed"]
+unique_name_in_owner = true
+layout_direction = 3
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 15
+text = "45"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MaximumCastSize" type="HBoxContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumCastSize"]
+layout_mode = 2
+
+[node name="stat_icon" type="TextureRect" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumCastSize/PanelContainer"]
+layout_mode = 2
+texture = ExtResource("24_r1gag")
+
+[node name="lbl_stat_name" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumCastSize"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "Размер отливки:
+"
+
+[node name="lbl_cast_size" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumCastSize"]
+unique_name_in_owner = true
+layout_direction = 3
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 15
+text = "45"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MaximumLuck" type="HBoxContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumLuck"]
+layout_mode = 2
+
+[node name="stat_icon" type="TextureRect" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumLuck/PanelContainer"]
+layout_mode = 2
+texture = ExtResource("25_ayat7")
+
+[node name="lbl_stat_name" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumLuck"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "Удача:"
+
+[node name="lbl_luck" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumLuck"]
+unique_name_in_owner = true
+layout_direction = 3
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 15
+text = "45"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MaximumVampirism" type="HBoxContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumVampirism"]
+layout_mode = 2
+
+[node name="stat_icon" type="TextureRect" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumVampirism/PanelContainer"]
+layout_mode = 2
+texture = ExtResource("26_rkb6x")
+
+[node name="lbl_stat_name" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumVampirism"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 12
+text = "Вампиризм:"
+
+[node name="lbl_vampirism" type="Label" parent="CharacterSelectPanel/ScrollContainerStats/MarginContainer/CharacterStatsContainer/MaximumVampirism"]
+unique_name_in_owner = true
+layout_direction = 3
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 15
+text = "45"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CharacterSelectPanel"]
+layout_mode = 0
+offset_left = 309.0
+offset_top = 47.0
+offset_right = 573.0
+offset_bottom = 228.0
+
+[node name="MarginContainer" type="MarginContainer" parent="CharacterSelectPanel/ScrollContainer"]
+custom_minimum_size = Vector2(330, 320)
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="CharacterGrid" type="GridContainer" parent="CharacterSelectPanel/ScrollContainer/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 1
+theme_override_constants/v_separation = 1
+columns = 3
+
+[node name="blood_elf" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid" instance=ExtResource("3_t4alp")]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/hover = ExtResource("27_xa68a")
+text = "
+"
+
+[node name="lbl_character_name" type="Label" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/blood_elf"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 5.0
+offset_right = 76.0
+offset_bottom = 28.0
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 7
+text = "Кровавый эльф"
+horizontal_alignment = 1
+
+[node name="lbl_itemchoose" type="Label" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/blood_elf"]
+visible = false
+layout_mode = 0
+offset_left = 24.0
+offset_top = 62.0
+offset_right = 83.0
+offset_bottom = 87.0
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 10
+text = "Start Weapon
+"
+horizontal_alignment = 1
+
+[node name="CharacterSprite" type="Sprite2D" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/blood_elf"]
+position = Vector2(40, 39)
+scale = Vector2(0.903, 1)
+texture = ExtResource("30_v4d7j")
+hframes = 2
+
+[node name="ItemContainer" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/blood_elf" instance=ExtResource("18_j5xct")]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -20.0
+offset_right = 22.0
+offset_bottom = -1.0
+grow_vertical = 0
+script = null
+
+[node name="ItemTexture2" type="TextureRect" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/blood_elf/ItemContainer"]
+layout_mode = 0
+offset_top = 1.0
+offset_right = 19.0
+offset_bottom = 19.0
+texture = ExtResource("19_ncuid")
+expand_mode = 1
+
+[node name="crow" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid" instance=ExtResource("3_t4alp")]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/hover = ExtResource("27_xa68a")
+text = "
+"
+
+[node name="lbl_character_name" type="Label" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/crow"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 2.0
+offset_right = 78.0
+offset_bottom = 25.0
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 7
+text = "Темный ворон
+"
+horizontal_alignment = 1
+
+[node name="lbl_itemchoose" type="Label" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/crow"]
+visible = false
+layout_mode = 0
+offset_left = 24.0
+offset_top = 62.0
+offset_right = 83.0
+offset_bottom = 87.0
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 10
+text = "Start Weapon
+"
+horizontal_alignment = 1
+
+[node name="CharacterSprite" type="Sprite2D" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/crow"]
+position = Vector2(44, 37)
+scale = Vector2(1, 1.167)
+texture = ExtResource("24_snry8")
+hframes = 4
+
+[node name="ItemContainer" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/crow" instance=ExtResource("18_j5xct")]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -20.0
+offset_right = 22.0
+offset_bottom = -1.0
+grow_vertical = 0
+script = null
+
+[node name="ItemTexture2" type="TextureRect" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/crow/ItemContainer"]
+layout_mode = 0
+offset_top = 1.0
+offset_right = 19.0
+offset_bottom = 19.0
+texture = ExtResource("31_qm4rr")
+expand_mode = 1
+
+[node name="swordsman" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid" instance=ExtResource("3_t4alp")]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/hover = ExtResource("27_xa68a")
+text = "
+"
+
+[node name="lbl_character_name" type="Label" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/swordsman"]
+layout_mode = 0
+offset_left = -3.0
+offset_top = 2.0
+offset_right = 86.0
+offset_bottom = 25.0
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 7
+text = "Рыцарь
+"
+horizontal_alignment = 1
+
+[node name="lbl_itemchoose" type="Label" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/swordsman"]
+visible = false
+layout_mode = 0
+offset_left = 24.0
+offset_top = 62.0
+offset_right = 83.0
+offset_bottom = 87.0
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 10
+text = "Start Weapon
+"
+horizontal_alignment = 1
+
+[node name="CharacterSprite" type="Sprite2D" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/swordsman"]
+position = Vector2(41, 29)
+scale = Vector2(1.18519, 1.13208)
+texture = ExtResource("26_7idqs")
+hframes = 7
+vframes = 6
+
+[node name="ItemContainer" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/swordsman" instance=ExtResource("18_j5xct")]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -20.0
+offset_right = 22.0
+offset_bottom = -1.0
+grow_vertical = 0
+script = null
+
+[node name="ItemTexture2" type="TextureRect" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/swordsman/ItemContainer"]
+layout_mode = 0
+offset_top = 1.0
+offset_right = 19.0
+offset_bottom = 19.0
+texture = ExtResource("34_cwpm8")
+expand_mode = 1
+
+[node name="sorcerer" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid" instance=ExtResource("3_t4alp")]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/hover = ExtResource("27_xa68a")
+text = "
+"
+
+[node name="lbl_character_name" type="Label" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/sorcerer"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 5.0
+offset_right = 76.0
+offset_bottom = 28.0
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 7
+text = "Таинственный маг"
+horizontal_alignment = 1
+
+[node name="lbl_itemchoose" type="Label" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/sorcerer"]
+visible = false
+layout_mode = 0
+offset_left = 24.0
+offset_top = 62.0
+offset_right = 83.0
+offset_bottom = 87.0
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 10
+text = "Start Weapon
+"
+horizontal_alignment = 1
+
+[node name="CharacterSprite" type="Sprite2D" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/sorcerer"]
+position = Vector2(38.6429, 41)
+scale = Vector2(1.17669, 0.922278)
+texture = ExtResource("36_cwpm8")
+hframes = 4
+region_rect = Rect2(4.34479, 99.4132, 250.062, 29.3526)
+
+[node name="ItemContainer" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/sorcerer" instance=ExtResource("18_j5xct")]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -20.0
+offset_right = 22.0
+offset_bottom = -1.0
+grow_vertical = 0
+script = null
+
+[node name="ItemTexture2" type="TextureRect" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/sorcerer/ItemContainer"]
+layout_mode = 0
+offset_top = 1.0
+offset_right = 19.0
+offset_bottom = 19.0
+texture = ExtResource("23_v6a42")
+expand_mode = 1
+
+[node name="tuti" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid" instance=ExtResource("3_t4alp")]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/hover = ExtResource("27_xa68a")
+text = "
+"
+
+[node name="lbl_character_name" type="Label" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/tuti"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 5.0
+offset_right = 76.0
+offset_bottom = 28.0
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 7
+text = "Большой Тути"
+horizontal_alignment = 1
+
+[node name="lbl_itemchoose" type="Label" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/tuti"]
+visible = false
+layout_mode = 0
+offset_left = 24.0
+offset_top = 62.0
+offset_right = 83.0
+offset_bottom = 87.0
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 10
+text = "Start Weapon
+"
+horizontal_alignment = 1
+
+[node name="CharacterSprite" type="Sprite2D" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/tuti"]
+position = Vector2(41, 40)
+scale = Vector2(1.267, 1.09375)
+texture = ExtResource("20_qlg3k")
+hframes = 2
+
+[node name="ItemContainer" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/tuti" instance=ExtResource("18_j5xct")]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -20.0
+offset_right = 22.0
+offset_bottom = -1.0
+grow_vertical = 0
+script = null
+
+[node name="ItemTexture2" type="TextureRect" parent="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/tuti/ItemContainer"]
+layout_mode = 0
+offset_top = 1.0
+offset_right = 19.0
+offset_bottom = 19.0
+texture = ExtResource("21_2yehl")
+expand_mode = 1
+
+[node name="lbl_select_character" type="Label" parent="CharacterSelectPanel"]
+layout_mode = 2
+offset_left = 364.0
+offset_top = 16.0
+offset_right = 530.0
+offset_bottom = 40.0
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 14
+text = "Выберите персонажа"
+
+[node name="lbl_character_stats" type="Label" parent="CharacterSelectPanel"]
+layout_mode = 2
+offset_left = 66.0
+offset_top = 16.0
+offset_right = 241.0
+offset_bottom = 41.0
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 14
+text = "Статистика персонажа"
+
+[node name="WeaponDescriptionContainer" type="HBoxContainer" parent="CharacterSelectPanel"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 12.0
+offset_top = 230.0
+offset_right = 581.0
+offset_bottom = 270.0
+
+[node name="WeaponDescriptionIcon" parent="CharacterSelectPanel/WeaponDescriptionContainer" instance=ExtResource("18_j5xct")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+script = null
+
+[node name="WeaponDescription" type="TextureRect" parent="CharacterSelectPanel/WeaponDescriptionContainer/WeaponDescriptionIcon"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 1.0
+offset_right = 40.0
+offset_bottom = 40.0
+expand_mode = 1
+
+[node name="lbl_weapon_description" type="Label" parent="CharacterSelectPanel/WeaponDescriptionContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 13
+
+[node name="UnlockDescriptionContainer" type="HBoxContainer" parent="CharacterSelectPanel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 12.0
+offset_top = 230.0
+offset_right = 581.0
+offset_bottom = 270.0
+
+[node name="ItemContainer" parent="CharacterSelectPanel/UnlockDescriptionContainer" instance=ExtResource("18_j5xct")]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+script = null
+
+[node name="UnlockDescription" type="TextureRect" parent="CharacterSelectPanel/UnlockDescriptionContainer/ItemContainer"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 1.0
+offset_right = 40.0
+offset_bottom = 40.0
+expand_mode = 1
+
+[node name="lbl_unlock_description" type="Label" parent="CharacterSelectPanel/UnlockDescriptionContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t4alp")
+theme_override_font_sizes/font_size = 13
+
+[node name="VSeparator" type="VSeparator" parent="CharacterSelectPanel"]
+layout_mode = 2
+offset_left = 295.0
+offset_top = 42.0
+offset_right = 299.0
+offset_bottom = 218.0
+
+[node name="BottomButtonsContainer" type="HBoxContainer" parent="CharacterSelectPanel"]
+layout_mode = 2
+offset_left = 12.0
+offset_top = 275.0
+offset_right = 582.0
+offset_bottom = 306.0
+
+[node name="btn_exit_charselect" parent="CharacterSelectPanel/BottomButtonsContainer" instance=ExtResource("3_t4alp")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "Назад"
+
+[node name="btn_char_confirmed" parent="CharacterSelectPanel/BottomButtonsContainer" instance=ExtResource("3_t4alp")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 15
+text = "Выбрать"
+
+[connection signal="click_end" from="MenuButtonsContainer/btn_play" to="." method="_on_btn_play_click_end"]
+[connection signal="click_end" from="MenuButtonsContainer/btn_settings" to="." method="_on_btn_settings_click_end"]
+[connection signal="click_end" from="MenuButtonsContainer/btn_credits" to="." method="_on_btn_credits_click_end"]
+[connection signal="click_end" from="MenuButtonsContainer/btn_quit" to="." method="_on_btn_quit_click_end"]
+[connection signal="click_end" from="OptionsContainer/OptionsBottomContainer/btn_back" to="." method="_on_btn_back_click_end"]
+[connection signal="pressed" from="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/blood_elf" to="." method="_on_character_choose_click_pressed"]
+[connection signal="pressed" from="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/crow" to="." method="_on_character_choose_click_pressed"]
+[connection signal="pressed" from="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/swordsman" to="." method="_on_character_choose_click_pressed"]
+[connection signal="pressed" from="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/sorcerer" to="." method="_on_character_choose_click_pressed"]
+[connection signal="pressed" from="CharacterSelectPanel/ScrollContainer/MarginContainer/CharacterGrid/tuti" to="." method="_on_character_choose_click_pressed"]
+[connection signal="click_end" from="CharacterSelectPanel/BottomButtonsContainer/btn_exit_charselect" to="." method="_on_btn_exit_charselect_click_end"]
+[connection signal="click_end" from="CharacterSelectPanel/BottomButtonsContainer/btn_char_confirmed" to="." method="_on_btn_char_confirmed_click_end"]
+
+[editable path="BrightnessControl"]

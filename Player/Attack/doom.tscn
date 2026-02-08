@@ -1,0 +1,55 @@
+[gd_scene load_steps=7 format=3 uid="uid://bpddj1rqvv2p4"]
+
+[ext_resource type="Script" uid="uid://3t2w0c63fyd2" path="res://Player/Attack/doom.gd" id="1_xptoo"]
+[ext_resource type="Texture2D" uid="uid://h35voi2u7o78" path="res://Textures/Items/Weapons/doom_circle.png" id="2_x6wh1"]
+[ext_resource type="AudioStream" uid="uid://bqa2623ltg63m" path="res://Audio/SoundEffect/doom.wav" id="3_fp8bl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1ygmn"]
+radius = 25.02
+
+[sub_resource type="Curve" id="Curve_duske"]
+_data = [Vector2(0.00835656, 0.993836), 0.0, 0.0, 0, 0, Vector2(0.997214, 0.485301), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_g48np"]
+offsets = PackedFloat32Array(0, 0.2, 0.990683)
+colors = PackedColorArray(0.169963, 0.76453, 0.917898, 1, 0.169963, 0.76453, 0.917898, 1, 1, 1, 1, 1)
+
+[node name="Doom" type="Area2D" groups=["attack"]]
+top_level = true
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_xptoo")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.09, 0.09)
+texture = ExtResource("2_x6wh1")
+hframes = 36
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1ygmn")
+
+[node name="LifeTimer" type="Timer" parent="."]
+wait_time = 5.0
+
+[node name="ExplosionEffect" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 40
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_duske")
+color_ramp = SubResource("Gradient_g48np")
+
+[node name="snd_attack" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_fp8bl")
+autoplay = true
+bus = &"SFX"
+
+[connection signal="timeout" from="LifeTimer" to="." method="_on_life_timer_timeout"]

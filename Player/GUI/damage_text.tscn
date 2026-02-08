@@ -1,0 +1,83 @@
+[gd_scene load_steps=6 format=3 uid="uid://dmn25llammsle"]
+
+[ext_resource type="Script" uid="uid://doy2dv4eob2gq" path="res://Player/GUI/damage_text.gd" id="1_jceki"]
+[ext_resource type="FontFile" uid="uid://xorinxh7lr3c" path="res://Font/tenderness.otf" id="2_u241m"]
+
+[sub_resource type="Animation" id="Animation_2irtk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -20)]
+}
+
+[sub_resource type="Animation" id="Animation_hi0gx"]
+resource_name = "float"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0.00392157, 0.00392157, 0.00392157, 0.00392157)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -20), Vector2(0, -40)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j1s0o"]
+_data = {
+&"RESET": SubResource("Animation_2irtk"),
+&"float": SubResource("Animation_hi0gx")
+}
+
+[node name="DamageText" type="Node2D"]
+position = Vector2(0, -20)
+script = ExtResource("1_jceki")
+
+[node name="lbl_damage" type="Label" parent="."]
+offset_right = 32.0
+offset_bottom = 28.0
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("2_u241m")
+theme_override_font_sizes/font_size = 24
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_j1s0o")
+}

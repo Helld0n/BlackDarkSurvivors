@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://cnvckaxf08d6r"]
+
+[ext_resource type="Script" uid="uid://d0mwlfhlj85we" path="res://TitleScreen/Options/Controls/cursor.gd" id="1_46i1y"]
+[ext_resource type="Texture2D" uid="uid://bjp53fphnnndu" path="res://Textures/GUI/Cursors/Cursor Default Friends.png" id="1_noo2r"]
+
+[node name="Cursor" type="Node2D"]
+script = ExtResource("1_46i1y")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_noo2r")
+centered = false

@@ -1,0 +1,68 @@
+[gd_scene load_steps=4 format=3 uid="uid://chqtieh8yunhw"]
+
+[ext_resource type="Texture2D" uid="uid://d0h5cms7d2v43" path="res://Textures/Items/Weapons/sword.png" id="1_gcekk"]
+[ext_resource type="Script" uid="uid://bw4qpvx2xw1yb" path="res://Utility/item_option.gd" id="1_k7luv"]
+[ext_resource type="FontFile" uid="uid://xorinxh7lr3c" path="res://Font/tenderness.otf" id="2_k7luv"]
+
+[node name="ItemOption" type="ColorRect"]
+custom_minimum_size = Vector2(220, 50)
+anchors_preset = -1
+anchor_right = 0.281
+anchor_bottom = 0.139
+offset_right = -139.84
+offset_bottom = -10.04
+color = Color(0.620624, 0.328523, 0.433873, 1)
+script = ExtResource("1_k7luv")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 26.0
+offset_bottom = 26.0
+color = Color(0.230315, 0.230315, 0.230315, 1)
+
+[node name="ItemIcon" type="TextureRect" parent="ColorRect"]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("1_gcekk")
+
+[node name="lbl_name" type="Label" parent="."]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 2.0
+offset_right = 124.0
+offset_bottom = 25.0
+theme_override_fonts/font = ExtResource("2_k7luv")
+theme_override_font_sizes/font_size = 12
+text = "Название"
+
+[node name="lbl_description" type="Label" parent="."]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 25.0
+offset_right = 182.0
+offset_bottom = 49.0
+theme_override_fonts/font = ExtResource("2_k7luv")
+theme_override_font_sizes/font_size = 7
+text = "меч, дарующий священную мощь. Првиааирвпоатмябьсмтячбмлоывролапрввфывфы"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="lbl_level" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 165.0
+offset_top = 8.0
+offset_right = 216.0
+offset_bottom = 37.0
+theme_override_fonts/normal_font = ExtResource("2_k7luv")
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = "Уровень: 1"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

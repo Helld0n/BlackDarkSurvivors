@@ -1,0 +1,106 @@
+[gd_scene load_steps=10 format=3 uid="uid://were1euw7d52"]
+
+[ext_resource type="Script" uid="uid://2wysyi1dv5js" path="res://Player/Attack/holy_light.gd" id="1_23vca"]
+[ext_resource type="Texture2D" uid="uid://blohsyysntv3d" path="res://Textures/Items/Weapons/holy_light.png" id="2_23vca"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cbdyt"]
+radius = 33.0606
+
+[sub_resource type="Gradient" id="Gradient_y2gsh"]
+offsets = PackedFloat32Array(0.00819672, 0.52459, 1)
+colors = PackedColorArray(0.894973, 0.63214, 0.00821188, 1, 0.985809, 0.866711, 0.820286, 1, 0.901961, 0.796078, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_v03w0"]
+gradient = SubResource("Gradient_y2gsh")
+width = 267
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rpadf"]
+lifetime_randomness = 0.74
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(10, 10, 10)
+emission_shape = 1
+emission_sphere_radius = 7.27
+angle_min = -720.0
+angle_max = -629.0
+spread = 88.989
+initial_velocity_max = 192.82
+gravity = Vector3(0, 0, 0)
+scale_max = 3.0
+color_ramp = SubResource("GradientTexture1D_v03w0")
+anim_speed_min = 6.35
+anim_speed_max = 12.42
+
+[sub_resource type="Animation" id="Animation_bclc4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_bedrp"]
+resource_name = "aura_rotation"
+length = 1.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.28319]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vexel"]
+_data = {
+&"RESET": SubResource("Animation_bclc4"),
+&"aura_rotation": SubResource("Animation_bedrp")
+}
+
+[node name="HolyLight" type="Area2D" groups=["attack"]]
+show_behind_parent = true
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_23vca")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.2, 0.202)
+texture = ExtResource("2_23vca")
+hframes = 47
+frame = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_cbdyt")
+
+[node name="Aura" type="GPUParticles2D" parent="."]
+amount = 100
+amount_ratio = 0.5
+preprocess = 0.37
+speed_scale = 0.2
+interpolate = false
+process_material = SubResource("ParticleProcessMaterial_rpadf")
+
+[node name="AuraParticles" type="GPUParticles2D" parent="."]
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(1.5, 2.86102e-06)
+scale = Vector2(1.92935, 1.84783)
+color = Color(0.839216, 0.741176, 0, 1)
+energy = 2.58
+texture_scale = 1.15
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_vexel")
+}

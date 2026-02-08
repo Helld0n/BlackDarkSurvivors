@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://ktr3lath2ty4"]
+
+[ext_resource type="Texture2D" uid="uid://bcah3po4whbp1" path="res://Textures/GUI/EmptyItem.png" id="1_rmtot"]
+[ext_resource type="Script" uid="uid://ccwdtrbe5i2oa" path="res://Player/GUI/item_container.gd" id="2_tujht"]
+
+[node name="ItemContainer" type="TextureRect"]
+offset_right = 12.0
+offset_bottom = 12.0
+texture = ExtResource("1_rmtot")
+script = ExtResource("2_tujht")
+
+[node name="ItemTexture" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 33.0
+offset_bottom = 33.0
+scale = Vector2(0.33, 0.33)

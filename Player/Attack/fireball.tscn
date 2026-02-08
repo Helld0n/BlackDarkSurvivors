@@ -1,0 +1,74 @@
+[gd_scene load_steps=9 format=3 uid="uid://dvra54w3i6fqt"]
+
+[ext_resource type="Script" uid="uid://7dnhllgphbew" path="res://Player/Attack/fireball.gd" id="1_wtmxj"]
+[ext_resource type="Texture2D" uid="uid://bs53kj4i1f51y" path="res://Textures/Items/Weapons/fireball.png" id="2_yyut8"]
+[ext_resource type="AudioStream" uid="uid://bctum08w8m5q3" path="res://Audio/SoundEffect/fireball.wav" id="3_yyut8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yyut8"]
+radius = 7.0
+
+[sub_resource type="Curve" id="Curve_yyut8"]
+_data = [Vector2(0.00558659, 0.987637), 0.0, 0.0, 0, 0, Vector2(0.879888, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_wtmxj"]
+offsets = PackedFloat32Array(0, 0.127869, 0.278689, 0.378289)
+colors = PackedColorArray(1, 0, 0, 1, 1, 0.505882, 0.129412, 1, 1, 0.639216, 0.278431, 1, 1, 0.698039, 0.4, 0)
+
+[sub_resource type="Curve" id="Curve_wtmxj"]
+_data = [Vector2(0.00835656, 0.993836), 0.0, 0.0, 0, 0, Vector2(0.997214, 0.485301), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_yyut8"]
+offsets = PackedFloat32Array(0, 0.354037, 0.990683)
+colors = PackedColorArray(1, 0, 0, 1, 0.821042, 0.360861, 0, 1, 0.988235, 0.956863, 0.839216, 1)
+
+[node name="Fireball" type="Area2D" groups=["attack"]]
+top_level = true
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_wtmxj")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.9, 0.973)
+texture = ExtResource("2_yyut8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_yyut8")
+
+[node name="FireballMoveEffect" type="CPUParticles2D" parent="."]
+amount = 1000
+lifetime = 0.5
+emission_shape = 1
+emission_sphere_radius = 10.0
+direction = Vector2(0, -600)
+radial_accel_min = -50.0
+radial_accel_max = 100.0
+scale_amount_max = 3.0
+scale_amount_curve = SubResource("Curve_yyut8")
+color_ramp = SubResource("Gradient_wtmxj")
+
+[node name="ExplosionEffect" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 60
+lifetime = 0.6
+one_shot = true
+direction = Vector2(5, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 82.61
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_wtmxj")
+color_ramp = SubResource("Gradient_yyut8")
+
+[node name="LifetimeTimer" type="Timer" parent="."]
+wait_time = 3.0
+
+[node name="snd_attack" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_yyut8")
+autoplay = true
+bus = &"SFX"
+
+[connection signal="timeout" from="LifetimeTimer" to="." method="_on_lifetime_timer_timeout"]

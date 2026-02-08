@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://b0d7w54if3vev"]
+
+[ext_resource type="Script" uid="uid://backyyodctmd" path="res://Player/Attack/shield.gd" id="1_ryxe6"]
+[ext_resource type="Texture2D" uid="uid://h1ajj5442q71" path="res://Textures/Items/Weapons/shield_01.png" id="2_2ggcw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hgqos"]
+radius = 8.0
+
+[node name="Shield" type="Area2D" groups=["attack"]]
+top_level = true
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_ryxe6")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_2ggcw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_hgqos")

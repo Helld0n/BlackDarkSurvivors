@@ -1,0 +1,109 @@
+[gd_scene load_steps=12 format=3 uid="uid://cpi528ygl53yx"]
+
+[ext_resource type="Script" uid="uid://q7xovg88fvgt" path="res://Enemy/enemy.gd" id="1_544l3"]
+[ext_resource type="Texture2D" uid="uid://dwcfsogviqjtx" path="res://Textures/Enemy/Agis.png" id="2_544l3"]
+[ext_resource type="PackedScene" uid="uid://f1fkpcng643h" path="res://Utility/hurt_box.tscn" id="3_mba5l"]
+[ext_resource type="PackedScene" uid="uid://jh12jgwpwhcq" path="res://Utility/hitbox.tscn" id="4_uo1gu"]
+[ext_resource type="AudioStream" uid="uid://dngkxn51g8n68" path="res://Audio/SoundEffect/enemy_hit.ogg" id="5_4ehyp"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_px1sc"]
+radius = 23.0
+height = 110.0
+
+[sub_resource type="Animation" id="Animation_am0pq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_px1sc"]
+resource_name = "walk"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.31, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eqilm"]
+_data = {
+&"RESET": SubResource("Animation_am0pq"),
+&"walk": SubResource("Animation_px1sc")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m6jha"]
+size = Vector2(68.125, 174.125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_glvfu"]
+size = Vector2(197, 231)
+
+[node name="enemy_boss" type="CharacterBody2D" groups=["player"]]
+collision_layer = 5
+collision_mask = 4
+motion_mode = 1
+script = ExtResource("1_544l3")
+movement_speed = 16.0
+hp = 100
+knockback_recovery = 10.0
+experience = 5
+enemy_damage = 5
+mini_boss = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_544l3")
+hframes = 15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 5)
+shape = SubResource("CapsuleShape2D_px1sc")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_eqilm")
+}
+
+[node name="HurtBox" parent="." instance=ExtResource("3_mba5l")]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" parent="HurtBox" index="0"]
+position = Vector2(1, 19)
+shape = SubResource("RectangleShape2D_m6jha")
+
+[node name="Hitbox" parent="." instance=ExtResource("4_uo1gu")]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" parent="Hitbox" index="0"]
+position = Vector2(3, 13)
+shape = SubResource("RectangleShape2D_glvfu")
+
+[node name="snd_hit" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_4ehyp")
+volume_db = -20.0
+bus = &"SFX"
+
+[node name="HideTimer" type="Timer" parent="."]
+
+[connection signal="hurt" from="HurtBox" to="." method="_on_hurt_box_hurt"]
+[connection signal="timeout" from="HideTimer" to="." method="_on_hide_timer_timeout"]
+
+[editable path="HurtBox"]
+[editable path="Hitbox"]

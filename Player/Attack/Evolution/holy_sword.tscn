@@ -1,0 +1,57 @@
+[gd_scene load_steps=7 format=3 uid="uid://c7ttrenjymm35"]
+
+[ext_resource type="Texture2D" uid="uid://ddig4g2thr56g" path="res://Textures/Items/Evolutions/holy_sword.png" id="1_vjpx4"]
+[ext_resource type="Script" uid="uid://dcsk7xew8ls4d" path="res://Player/Attack/Evolution/holy_sword.gd" id="1_yv6y3"]
+
+[sub_resource type="Gradient" id="Gradient_6vi4b"]
+offsets = PackedFloat32Array(0.00819672, 0.52459, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.87451, 0.470588, 0.239216, 1, 0.901961, 0.796078, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wcm3w"]
+gradient = SubResource("Gradient_6vi4b")
+width = 267
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ir2gy"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 8.71
+angle_min = -720.0
+angle_max = -629.0
+spread = 180.0
+initial_velocity_max = 192.82
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_wcm3w")
+anim_speed_min = 6.35
+anim_speed_max = 12.42
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cm73x"]
+size = Vector2(10, 42)
+
+[node name="HolySword" type="Area2D" groups=["attack"]]
+top_level = true
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_yv6y3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 2.35619
+texture = ExtResource("1_vjpx4")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+amount = 100
+amount_ratio = 0.9419
+lifetime = 0.09
+preprocess = 0.37
+speed_scale = 0.1
+randomness = 0.09
+interpolate = false
+process_material = SubResource("ParticleProcessMaterial_ir2gy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_cm73x")
+
+[node name="LifeTimer" type="Timer" parent="."]
+wait_time = 3.0
+
+[connection signal="timeout" from="LifeTimer" to="." method="_on_life_timer_timeout"]

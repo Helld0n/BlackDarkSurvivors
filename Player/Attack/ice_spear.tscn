@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3 uid="uid://btpg3bqo8gxhr"]
+
+[ext_resource type="Script" uid="uid://bup03u1nd52ab" path="res://Player/Attack/ice_spear.gd" id="1_0xbpf"]
+[ext_resource type="Texture2D" uid="uid://dmsul2e8mchcl" path="res://Textures/Items/Weapons/ice_spear.png" id="2_cq1uu"]
+[ext_resource type="AudioStream" uid="uid://c1gfcyw6ka3rw" path="res://Audio/SoundEffect/ice.wav" id="3_cq1uu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hsqbs"]
+size = Vector2(9.8995, 28.2843)
+
+[node name="IceSpear" type="Area2D" groups=["attack"]]
+top_level = true
+scale = Vector2(0.1, 0.1)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_0xbpf")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_cq1uu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, -0.5)
+rotation = -0.785398
+scale = Vector2(0.6, 0.6)
+shape = SubResource("RectangleShape2D_hsqbs")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 10.0
+one_shot = true
+autostart = true
+
+[node name="snd_play" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_cq1uu")
+volume_db = 10.0
+pitch_scale = 5.0
+autoplay = true
+bus = &"SFX"
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

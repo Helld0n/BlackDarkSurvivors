@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://s6pujto3wdfd"]
+
+[ext_resource type="Script" uid="uid://besad04ihpg05" path="res://Utility/frame_saver.gd" id="1_bjv2o"]
+
+[node name="FrameSaver" type="Node"]
+script = ExtResource("1_bjv2o")
+
+[node name="Timer" type="Timer" parent="."]

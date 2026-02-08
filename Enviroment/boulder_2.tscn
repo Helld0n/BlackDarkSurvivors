@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://dcd7cxwjhl3s8"]
+
+[ext_resource type="Texture2D" uid="uid://bivx1yq2obk61" path="res://Textures/Enviroment/spr_boulder2.png" id="1_jla01"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jla01"]
+size = Vector2(26, 16)
+
+[node name="boulder_2" type="Area2D"]
+collision_layer = 16
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_jla01")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_jla01")

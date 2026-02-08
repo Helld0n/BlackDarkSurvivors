@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://ybsq35nmlkwu"]
+
+[ext_resource type="Script" uid="uid://c086luhjhjq0u" path="res://Player/Attack/sword.gd" id="1_3kq4x"]
+[ext_resource type="Texture2D" uid="uid://v1i6hxedlkot" path="res://Textures/Items/Weapons/sword_1.png" id="2_2ihyk"]
+[ext_resource type="AudioStream" uid="uid://41vl2vqjlssu" path="res://Audio/SoundEffect/sword.wav" id="3_51mbx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_12ylm"]
+size = Vector2(4.24264, 14.1421)
+
+[node name="Sword" type="Area2D" groups=["attack"]]
+top_level = true
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_3kq4x")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_2ihyk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-7.45058e-08, -4.47035e-08)
+rotation = -0.785398
+shape = SubResource("RectangleShape2D_12ylm")
+
+[node name="LifeTimer" type="Timer" parent="."]
+wait_time = 3.0
+
+[node name="snd_attack" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_51mbx")
+autoplay = true
+bus = &"SFX"
+
+[connection signal="timeout" from="LifeTimer" to="." method="_on_life_timer_timeout"]

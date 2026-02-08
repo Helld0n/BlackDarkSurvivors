@@ -1,0 +1,78 @@
+[gd_scene load_steps=8 format=3 uid="uid://by7pbooi57tpe"]
+
+[ext_resource type="Script" uid="uid://bgbn04b3cokwe" path="res://Objects/chest.gd" id="1_7ujht"]
+[ext_resource type="FontFile" uid="uid://xorinxh7lr3c" path="res://Font/tenderness.otf" id="1_s3ywg"]
+[ext_resource type="Texture2D" uid="uid://613dbldknukk" path="res://Textures/Items/Gems/Chests.png" id="2_7ujht"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_76xd1"]
+size = Vector2(29, 20)
+
+[sub_resource type="Animation" id="Animation_2upk8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_3l2ba"]
+resource_name = "open"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0333333, 0.0666667, 0.1, 0.133333, 0.166667, 0.2, 0.233333, 0.266667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y40pv"]
+_data = {
+&"RESET": SubResource("Animation_2upk8"),
+&"open": SubResource("Animation_3l2ba")
+}
+
+[node name="Chest" type="Area2D"]
+script = ExtResource("1_7ujht")
+
+[node name="Label" type="Label" parent="."]
+visible = false
+offset_left = -17.0
+offset_top = -27.0
+offset_right = 14.0
+offset_bottom = -16.0
+theme_override_fonts/font = ExtResource("1_s3ywg")
+theme_override_font_sizes/font_size = 11
+text = "Нажми E"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_7ujht")
+hframes = 5
+vframes = 2
+region_enabled = true
+region_rect = Rect2(0.13, 135.723, 235.155, 60.303)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-7.5, -1)
+shape = SubResource("RectangleShape2D_76xd1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_y40pv")
+}
+speed_scale = 0.3
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

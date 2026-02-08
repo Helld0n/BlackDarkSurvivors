@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://r76y1860l8lf"]
+
+[ext_resource type="Script" uid="uid://c6sasuxj4yrcp" path="res://Player/Attack/thorhammer.gd" id="1_cp5h6"]
+[ext_resource type="Texture2D" uid="uid://25f8evfbaedx" path="res://Textures/Items/Weapons/thorhammer_1.png" id="2_b7vwh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dehlp"]
+size = Vector2(25, 14)
+
+[node name="Thorhammer" type="Area2D" groups=["attack"]]
+top_level = true
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_cp5h6")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = -0.785398
+texture = ExtResource("2_b7vwh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, -3)
+shape = SubResource("RectangleShape2D_dehlp")
+
+[node name="ReturnTimer" type="Timer" parent="."]
+wait_time = 3.0
+
+[connection signal="timeout" from="ReturnTimer" to="." method="_on_return_timer_timeout"]
